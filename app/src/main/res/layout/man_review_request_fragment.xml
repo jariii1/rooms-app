@@ -47,7 +47,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Manager sign in"
+                android:text="Review Request"
                 android:textColor="#173650"
                 android:textSize="24sp"
                 android:textStyle="bold" />
@@ -55,69 +55,96 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Company account authentication"
+                android:text="Re-check availability before approval"
                 android:textColor="#657789"
                 android:textSize="13sp"
                 android:textStyle="normal" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="Request type: BOOKING"
+                android:textColor="#263746"
+                android:textSize="17sp"
+                android:background="#FFF0CE"
+                android:gravity="center_vertical" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Company email"
-                android:textColor="#173650"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-            <EditText
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:hint="name@company.com"
-                android:inputType="textEmailAddress"
-                android:padding="10dp"
-                android:backgroundTint="#7890A5"
-                android:textSize="14sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Password"
-                android:textColor="#173650"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-            <EditText
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:hint="Enter password"
-                android:inputType="textPassword"
-                android:padding="10dp"
-                android:backgroundTint="#7890A5"
-                android:textSize="14sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Forgot password?"
-                android:textColor="#173650"
-                android:textSize="12sp"
-                android:textStyle="normal" />
-            <Button
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#173650"
-                android:text="SIGN IN"
-                android:textColor="#FFFFFF"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="Employee: Jamie Patel"
+                android:textColor="#263746"
                 android:textSize="13sp" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Your account role controls access."
+                android:text="Room: Meeting room 3"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="Date :14 November"
+                android:textColor="#263746"
+                android:textSize="13sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="Time: 10:00-11:00"
+                android:textColor="#263746"
+                android:textSize="13sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="#DDF2E2"
+                android:text="Availability Status: Available"
+                android:textColor="#173650"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:textStyle="bold"
+                android:textSize="13sp" />
+
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#173650"
+                android:padding="12dp"
+                android:text="APPROVE REQUEST"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="REJECT REQUEST"
+                android:textColor="#263746"
+                android:textSize="17sp"
+                android:background="#ff9b9b"
+                android:gravity="center_vertical" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:text="For cancellation requests, review the existing booking and choose approve or reject cancellation."
+                android:textColor="#263746"
+                android:textSize="13sp" />
+
+
         </LinearLayout>
     </ScrollView>
 

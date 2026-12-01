@@ -12,7 +12,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.employee.employeeHomeFragment;
-import com.example.tabletapp.ui.employee.employeeSigninFragment;
+import com.example.tabletapp.ui.auth.SignInFragment;
 import com.example.tabletapp.ui.employee.findAvailabilityFragment;
 import com.example.tabletapp.ui.employee.myBookingsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -72,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void showSignIn() {
         bottomNav.setVisibility(View.GONE); // hide the bottom bar until the user signs in
-        openScreen(new employeeSigninFragment(), false);
+        openScreen(new SignInFragment(), false);
     }
 
     public void showEmployeeHome() {

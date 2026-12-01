@@ -1,4 +1,4 @@
-package com.example.tabletapp.ui.employee;
+package com.example.tabletapp.ui.auth;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment;
 import com.example.tabletapp.MainActivity;
 import com.example.tabletapp.R;
 
-public class employeeSigninFragment extends Fragment {
+public class SignInFragment extends Fragment {
 
     @Nullable
     @Override
