@@ -2,6 +2,7 @@ package com.example.tabletapp;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -10,6 +11,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.example.tabletapp.database.DataBaseHelper;
+import com.example.tabletapp.database.RoomModel;
 import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.employee.employeeHomeFragment;
 import com.example.tabletapp.ui.auth.SignInFragment;
@@ -46,6 +49,20 @@ public class MainActivity extends AppCompatActivity {
         });
 
         session = new SessionManager(this);// reads the phone storage for saved login
+
+        RoomModel roomModel;
+
+        try {
+            roomModel = new RoomModel(-1, name.getText().toString(), Integer.parseInt(age.getText().toString()), manager.isChecked());
+            Toast.makeText(MainActivity.this, roomModel.toString(), Toast.LENGTH_SHORT).show();
+        }
+        catch (Exception e){
+            Toast.makeText(MainActivity.this, "error", Toast.LENGTH_SHORT).show();
+            roomModel = new RoomModel(-1, "error", 0, false);
+        }
+        
+
+        DataBaseHelper dataBaseHelper = new DataBaseHelper(MainActivity.this);
 
         // First time the app opens, show sign-in
         if (savedInstanceState == null) {
