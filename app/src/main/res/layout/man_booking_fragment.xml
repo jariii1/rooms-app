@@ -65,7 +65,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
-                android:background=""
+                android:background="#F1F4FA"
                 android:text="Search by room/ employee"
                 android:textColor="#263746"
                 android:textSize="13sp" />

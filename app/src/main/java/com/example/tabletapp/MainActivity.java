@@ -11,14 +11,17 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.example.tabletapp.concurrency.AppExecutors;
 import com.example.tabletapp.database.DataBaseHelper;
 import com.example.tabletapp.database.RoomModel;
 import com.example.tabletapp.session.SessionManager;
-import com.example.tabletapp.ui.employee.employeeHomeFragment;
 import com.example.tabletapp.ui.auth.SignInFragment;
+import com.example.tabletapp.ui.employee.employeeHomeFragment;
 import com.example.tabletapp.ui.employee.findAvailabilityFragment;
 import com.example.tabletapp.ui.employee.myBookingsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -50,19 +53,14 @@ public class MainActivity extends AppCompatActivity {
 
         session = new SessionManager(this);// reads the phone storage for saved login
 
-        RoomModel roomModel;
-
-        try {
-            roomModel = new RoomModel(-1, name.getText().toString(), Integer.parseInt(age.getText().toString()), manager.isChecked());
-            Toast.makeText(MainActivity.this, roomModel.toString(), Toast.LENGTH_SHORT).show();
-        }
-        catch (Exception e){
-            Toast.makeText(MainActivity.this, "error", Toast.LENGTH_SHORT).show();
-            roomModel = new RoomModel(-1, "error", 0, false);
-        }
-        
-
-        DataBaseHelper dataBaseHelper = new DataBaseHelper(MainActivity.this);
+        // TEMPORARY TEST: add one room, then read the table. Runs on a worker thread.
+       // DataBaseHelper dbHelper = new DataBaseHelper(this);
+        //AppExecutors.getInstance().runOnWorker(() -> {
+          //  dbHelper.addOne(new RoomModel(-1, "Meeting Room 1", "room1@example.com", false, 10, true));
+            //List<RoomModel> rooms = dbHelper.getEveryone();
+            //AppExecutors.getInstance().runOnMain(() ->
+             //       Toast.makeText(MainActivity.this, "Rooms in database: " + rooms.size(), Toast.LENGTH_SHORT).show());
+        //});
 
         // First time the app opens, show sign-in
         if (savedInstanceState == null) {

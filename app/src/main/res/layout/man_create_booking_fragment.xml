@@ -92,7 +92,7 @@
                 android:paddingLeft="10dp"
                 android:text="Search employee directory"
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
             <TextView
@@ -111,7 +111,7 @@
                 android:paddingLeft="10dp"
                 android:text="Choose Room/Seminar Room"
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
             <TextView
@@ -130,7 +130,7 @@
                 android:paddingLeft="10dp"
                 android:text="Choose date "
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
             <TextView
@@ -149,7 +149,7 @@
                 android:paddingLeft="10dp"
                 android:text="11:00–12:00"
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
             <Button
@@ -169,7 +169,7 @@
                 android:paddingLeft="10dp"
                 android:text="Room available for a full slot"
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
 

@@ -76,7 +76,7 @@
                 android:paddingLeft="10dp"
                 android:text="Room Type:[if known]"
                 android:textColor="#173650"
-                android:gravity=""
+                android:gravity="center_vertical"
                 android:textStyle="bold"
                 android:textSize="13sp" />
 
