@@ -53,14 +53,6 @@ public class MainActivity extends AppCompatActivity {
 
         session = new SessionManager(this);// reads the phone storage for saved login
 
-        // TEMPORARY TEST: add one room, then read the table. Runs on a worker thread.
-       // DataBaseHelper dbHelper = new DataBaseHelper(this);
-        //AppExecutors.getInstance().runOnWorker(() -> {
-          //  dbHelper.addOne(new RoomModel(-1, "Meeting Room 1", "room1@example.com", false, 10, true));
-            //List<RoomModel> rooms = dbHelper.getEveryone();
-            //AppExecutors.getInstance().runOnMain(() ->
-             //       Toast.makeText(MainActivity.this, "Rooms in database: " + rooms.size(), Toast.LENGTH_SHORT).show());
-        //});
 
         // First time the app opens, show sign-in
         if (savedInstanceState == null) {
@@ -94,6 +86,12 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setVisibility(View.VISIBLE);
         bottomNav.setSelectedItemId(R.id.nav_home);
         openScreen(new employeeHomeFragment(), false);
+    }
+
+    // Clears the saved login and returns to the sign-in screen.
+    public void logout() {
+        session.clear();
+        showSignIn();
     }
 
     // Used for screens you go deeper into, like Find a room
