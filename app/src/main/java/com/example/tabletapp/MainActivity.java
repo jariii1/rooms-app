@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.fragment.app.FragmentManager;
 
 import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.auth.SignInFragment;
@@ -22,8 +23,7 @@ public class MainActivity extends AppCompatActivity {
     private SessionManager session;
     private BottomNavigationView bottomNav;
 
-    // True while the code is changing the highlighted tab itself,
-    // so the listener doesn't open the screen a second time.
+    // True while the code is changing the highlighted tab itself, so the listener doesn't open the screen a second time.
     private boolean suppressTabListener = false;
 
     @Override
@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
     // Pass true to let the Back button return to the previous screen.
     public void openScreen(Fragment fragment, boolean addToBackStack) {
 
+
         FragmentTransaction transaction = getSupportFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
@@ -95,6 +96,10 @@ public class MainActivity extends AppCompatActivity {
         }
 
         transaction.commit();
+    }
+    // Removes every screen from the back stack, so Back can't return to the request form.
+    public void clearBackStack() {
+        getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
 
     public void showSignIn() {
@@ -115,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // Changes which tab is highlighted without opening its screen.
-    private void highlightTab(int tabId) {
+    public void highlightTab(int tabId) {
         suppressTabListener = true;
         bottomNav.setSelectedItemId(tabId);
         suppressTabListener = false;

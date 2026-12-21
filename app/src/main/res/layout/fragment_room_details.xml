@@ -51,14 +51,15 @@
                 android:textColor="#173650"
                 android:textSize="24sp"
                 android:textStyle="bold" />
+
             <TextView
+                android:id="@+id/tvRoomName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Meeting Room 1"
                 android:textColor="#657789"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -68,33 +69,37 @@
                 android:text="AVAILABLE for selected slot"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvDate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#F1F4F7"
-                android:text="Date: 14 November"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#F1F4F7"
-                android:text="Time: 10:00–11:00"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvCapacity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#F1F4F7"
-                android:text="Room facilities / capacity"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <Button
                 android:id="@+id/btnRequestRoom"
                 android:layout_width="match_parent"
@@ -104,6 +109,7 @@
                 android:text="REQUEST THIS ROOM"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -115,7 +121,5 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

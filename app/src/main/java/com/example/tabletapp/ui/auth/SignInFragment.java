@@ -1,4 +1,4 @@
-// Lives in ui.auth, so it belongs with the other sign-in code.
+
 package com.example.tabletapp.ui.auth;
 
 import android.os.Bundle;

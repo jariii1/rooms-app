@@ -6,7 +6,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="#FFFFFF"
+    tools:ignore="HardcodedText">
 
     <TextView
         android:id="@+id/pageHeader"
@@ -43,96 +44,48 @@
             android:padding="4dp">
 
             <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Available rooms"
-            android:textColor="#173650"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Available rooms"
+                android:textColor="#173650"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Only rooms free for the entire selected slot"
                 android:textColor="#657789"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvSlotSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#DDF2E2"
-                android:text="14 Nov • 10:00–11:00"
                 android:textColor="#263746"
                 android:textSize="13sp" />
-            <TextView
+
+            <LinearLayout
+                android:id="@+id/layoutRoomList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#DDF2E2"
-                android:text="Meeting Room 1"
-                android:textColor="#263746"
-                android:textSize="13sp" />
+                android:orientation="vertical" />
+
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Available for full time slot"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <Button
-                android:id="@+id/btnSelectRoom1"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#173650"
-                android:text="SELECT ROOM"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#DDF2E2"
-                android:text="Seminar Room 2"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Available for full time slot"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <Button
-                android:id="@+id/btnSelectRoom2"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#173650"
-                android:text="SELECT ROOM"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp" />
-            <TextView
+                android:id="@+id/tvEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#FFF0CE"
-                android:text="No rooms? Change date or time and search again."
                 android:textColor="#263746"
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

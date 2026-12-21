@@ -123,7 +123,6 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         db.insert(ROOMS_TABLE, null, cv);
     }
 
-    // ---------- ROOMS ----------
 
     // Creates a room.
     public long insertRoom(RoomModel room) {
@@ -237,7 +236,6 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         );
     }
 
-    // ---------- BOOKINGS ----------
 
     // Creates a booking request with PENDING status.
     public long createBooking(BookingModel booking) {

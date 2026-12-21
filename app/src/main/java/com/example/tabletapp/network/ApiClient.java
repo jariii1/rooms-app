@@ -11,15 +11,11 @@ import java.nio.charset.StandardCharsets;
 
 public class ApiClient {
 
-    // The API address. No "docs#/" here, because that is only the Swagger page.
-    // The IP must match the domain in network_security_config.xml.
     private static final String BASE_URL = "http://10.240.72.28/comp2000/coursework";
 
-    // Your own database ID, created with create_student. Never the shared one.
     public static final String STUDENT_ID = "ngoni_123";
 
     // Sends a GET request and returns the status code and body.
-    // Call this only from a worker thread.
     public static ApiResponse get(String path) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(BASE_URL + path).openConnection();
         conn.setRequestMethod("GET");

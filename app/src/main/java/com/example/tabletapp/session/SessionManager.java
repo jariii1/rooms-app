@@ -1,4 +1,3 @@
-// Stores who is signed in, never the password.
 package com.example.tabletapp.session;
 
 import android.content.Context;

@@ -1,4 +1,4 @@
-package com.example.tabletapp.ui.employee; // match the first line of MainActivity.java
+package com.example.tabletapp.ui.employee;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

@@ -51,14 +51,15 @@
                 android:textColor="#173650"
                 android:textSize="24sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Select your complete booking time"
                 android:textColor="#657789"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -67,15 +68,17 @@
                 android:textColor="#173650"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
             <EditText
+                android:id="@+id/etDate"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:hint="Choose date"
-                android:inputType="date"
                 android:padding="10dp"
                 android:backgroundTint="#7890A5"
                 android:textSize="14sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -84,15 +87,17 @@
                 android:textColor="#173650"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
             <EditText
+                android:id="@+id/etStartTime"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:hint="Choose start time"
-                android:inputType="time"
                 android:padding="10dp"
                 android:backgroundTint="#7890A5"
                 android:textSize="14sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -101,15 +106,17 @@
                 android:textColor="#173650"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
             <EditText
+                android:id="@+id/etEndTime"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:hint="Choose end time"
-                android:inputType="time"
                 android:padding="10dp"
                 android:backgroundTint="#7890A5"
                 android:textSize="14sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -118,15 +125,13 @@
                 android:textColor="#173650"
                 android:textSize="14sp"
                 android:textStyle="bold" />
-            <EditText
+
+            <Spinner
+                android:id="@+id/spRoomType"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:hint="All | Meeting | Seminar"
-                android:inputType="text"
-                android:padding="10dp"
-                android:backgroundTint="#7890A5"
-                android:textSize="14sp" />
+                android:layout_marginTop="6dp" />
+
             <Button
                 android:id="@+id/btnSearchRooms"
                 android:layout_width="match_parent"
@@ -136,6 +141,7 @@
                 android:text="SEARCH AVAILABLE ROOMS"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -147,7 +153,5 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
