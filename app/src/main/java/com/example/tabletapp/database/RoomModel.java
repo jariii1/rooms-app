@@ -2,31 +2,33 @@ package com.example.tabletapp.database;
 
 public class RoomModel {
 
-    private int id;            // database id, -1 means "not saved yet"
-    private String name;       // e.g. "Meeting Room 1"
-    private String email;      // contact email for the room
-    private boolean manager;   // true if a manager-only room
-    private int room;          // room capacity or number
+    private final int id;          // -1 means not saved yet
+    private final String name;     // e.g. "Meeting Room 1"
+    private final String type;     // "MEETING" or "SEMINAR"
+    private final int capacity;
     private boolean available; // true if the room can be booked
 
-    public RoomModel(int id, String name, String email, boolean manager, int room, boolean available) {
+    public RoomModel(int id, String name, String type, int capacity, boolean available) {
         this.id = id;
         this.name = name;
-        this.email = email;
-        this.manager = manager;
-        this.room = room;
+        this.type = type;
+        this.capacity = capacity;
         this.available = available;
     }
 
     public int getId() { return id; }
     public String getName() { return name; }
-    public String getEmail() { return email; }
-    public boolean getManager() { return manager; }
-    public int getRoom() { return room; }
+    public String getType() { return type; }
+    public int getCapacity() {return capacity; }
     public boolean getAvailable() { return available; }
 
     @Override
     public String toString() {
-        return "RoomModel{id=" + id + ", name=" + name + ", available=" + available + "}";
+        return name + " (" + type + ", capacity " + capacity + "available" + available +")";
     }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
 }

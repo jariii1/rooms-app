@@ -28,10 +28,10 @@ public class employeeHomeFragment extends Fragment {
         MainActivity activity = (MainActivity) requireActivity();
 
         view.findViewById(R.id.btnFindRoom).setOnClickListener(v ->
-                activity.openDetail(new findAvailabilityFragment()));
+                activity.openDetail(new findAvailabilityFragment(), R.id.nav_rooms));
 
         view.findViewById(R.id.btnMyBookings).setOnClickListener(v ->
-                activity.openDetail(new myBookingsFragment()));
+                activity.openDetail(new myBookingsFragment(), R.id.nav_bookings));
 
         AppExecutors.getInstance().runOnWorker(() -> {
 

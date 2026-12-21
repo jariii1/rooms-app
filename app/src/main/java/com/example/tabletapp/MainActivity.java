@@ -2,7 +2,6 @@ package com.example.tabletapp;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -11,9 +10,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.example.tabletapp.concurrency.AppExecutors;
-import com.example.tabletapp.database.DataBaseHelper;
-import com.example.tabletapp.database.RoomModel;
 import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.auth.SignInFragment;
 import com.example.tabletapp.ui.employee.employeeHomeFragment;
@@ -21,12 +17,14 @@ import com.example.tabletapp.ui.employee.findAvailabilityFragment;
 import com.example.tabletapp.ui.employee.myBookingsFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.util.List;
-
 public class MainActivity extends AppCompatActivity {
 
     private SessionManager session;
     private BottomNavigationView bottomNav;
+
+    // True while the code is changing the highlighted tab itself,
+    // so the listener doesn't open the screen a second time.
+    private boolean suppressTabListener = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,62 +38,92 @@ public class MainActivity extends AppCompatActivity {
         });
 
         bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.inflateMenu(R.menu.menu_employee);
+        bottomNav.inflateMenu(R.menu.menu_bar);
 
-        // When a bottom tab is tapped, show that screen
         bottomNav.setOnItemSelectedListener(item -> {
+            // A button already opened this screen, so only the highlight is changing.
+            if (suppressTabListener) return true;
+
             int id = item.getItemId();
-            if (id == R.id.nav_home)     { openScreen(new employeeHomeFragment(), false); return true; }
-            if (id == R.id.nav_rooms)    { openScreen(new findAvailabilityFragment(), false); return true; }
-            if (id == R.id.nav_bookings) { openScreen(new myBookingsFragment(), false); return true; }
+
+            if (id == R.id.nav_home) {
+                openScreen(new employeeHomeFragment(), false);
+                return true;
+            }
+
+            if (id == R.id.nav_rooms) {
+                openScreen(new findAvailabilityFragment(), false);
+                return true;
+            }
+
+            if (id == R.id.nav_bookings) {
+                openScreen(new myBookingsFragment(), false);
+                return true;
+            }
+
+            if (id == R.id.nav_logout) {
+                logout();
+                return true;
+            }
+
             return false;
         });
 
-        session = new SessionManager(this);// reads the phone storage for saved login
-
+        session = new SessionManager(this);
 
         // First time the app opens, show sign-in
         if (savedInstanceState == null) {
-            if (session.isLoggedIn()){
+            if (session.isLoggedIn()) {
                 showEmployeeHome();
-            }else {
+            } else {
                 showSignIn();
             }
-
         }
     }
 
-    // Puts a fragment into the container. Pass true to let the Back button return to the previous screen.
+    // Puts a fragment into the container.
+    // Pass true to let the Back button return to the previous screen.
     public void openScreen(Fragment fragment, boolean addToBackStack) {
+
         FragmentTransaction transaction = getSupportFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
                 .replace(R.id.fragmentContainer, fragment);
+
         if (addToBackStack) {
             transaction.addToBackStack(null);
         }
+
         transaction.commit();
     }
 
     public void showSignIn() {
-        bottomNav.setVisibility(View.GONE); // hide the bottom bar until the user signs in
+        bottomNav.setVisibility(View.GONE);
         openScreen(new SignInFragment(), false);
     }
 
     public void showEmployeeHome() {
         bottomNav.setVisibility(View.VISIBLE);
-        bottomNav.setSelectedItemId(R.id.nav_home);
+        highlightTab(R.id.nav_home);
         openScreen(new employeeHomeFragment(), false);
+    }
+
+    // Opens a screen reached from a button and highlights the matching tab.
+    public void openDetail(Fragment fragment, int tabId) {
+        openScreen(fragment, true);
+        highlightTab(tabId);
+    }
+
+    // Changes which tab is highlighted without opening its screen.
+    private void highlightTab(int tabId) {
+        suppressTabListener = true;
+        bottomNav.setSelectedItemId(tabId);
+        suppressTabListener = false;
     }
 
     // Clears the saved login and returns to the sign-in screen.
     public void logout() {
         session.clear();
         showSignIn();
-    }
-
-    // Used for screens you go deeper into, like Find a room
-    public void openDetail(Fragment fragment) {
-        openScreen(fragment, true);
     }
 }
