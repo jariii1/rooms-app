@@ -51,89 +51,45 @@
                 android:textColor="#173650"
                 android:textSize="24sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Reservations associated with your account"
                 android:textColor="#657789"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textSize="13sp" />
+
             <Button
+                android:id="@+id/btnToggleBookings"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
                 android:backgroundTint="#4D8CCB"
-                android:text="UPCOMING | PAST"
+                android:text="UPCOMING  (tap for past)"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp" />
-            <TextView
+
+            <LinearLayout
+                android:id="@+id/layoutBookingList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Meeting Room 1"
-                android:textColor="#263746"
-                android:textSize="13sp" />
+                android:orientation="vertical" />
+
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="14 Nov • 10:00–11:00"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <TextView
+                android:id="@+id/tvEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#FFF0CE"
-                android:text="PENDING APPROVAL"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Seminar Room 2"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="15 Nov • 13:00–14:00"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#DDF2E2"
-                android:text="APPROVED"
-                android:textColor="#263746"
-                android:textSize="13sp" />
-            <Button
-                android:id="@+id/ViewCancellation"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#4D8CCB"
-                android:text="VIEW DETAILS / REQUEST CANCELLATION"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:padding="12dp"
                 android:background="#F1F4F7"
                 android:text="Rejected and cancelled requests remain visible in booking history."
@@ -141,7 +97,5 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

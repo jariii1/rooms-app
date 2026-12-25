@@ -15,7 +15,7 @@ import java.util.List;
 public class DataBaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "rooms.db";
-    private static final int DB_VERSION = 3;
+    private static final int DB_VERSION = 4;
 
     // Return codes from createBooking()
     public static final long BOOKING_CLASH = -1;
@@ -39,6 +39,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     public static final String COL_BOOKING_START = "start_time";
     public static final String COL_BOOKING_END = "end_time";
     public static final String COL_BOOKING_STATUS = "status";
+    public static final String COL_BOOKING_CANCEL_REASON = "cancel_reason";
 
     private static final int CAPACITY_MEETING = 10;
     private static final int CAPACITY_SEMINAR = 30;
@@ -67,9 +68,9 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                 + COL_BOOKING_DATE + " TEXT NOT NULL, "
                 + COL_BOOKING_START + " TEXT NOT NULL, "
                 + COL_BOOKING_END + " TEXT NOT NULL, "
-                + COL_BOOKING_STATUS + " TEXT NOT NULL CHECK ("
-                + COL_BOOKING_STATUS
-                + " IN ('PENDING','APPROVED','REJECTED','CANCELLED')), "
+                + COL_BOOKING_STATUS + " TEXT NOT NULL CHECK (" + COL_BOOKING_STATUS
+                + " IN ('PENDING','APPROVED','CANCEL_REQUESTED','REJECTED','CANCELLED')), "
+                + COL_BOOKING_CANCEL_REASON + " TEXT, "
                 + "FOREIGN KEY (" + COL_BOOKING_ROOM_ID + ") REFERENCES "
                 + ROOMS_TABLE + "(" + COL_ROOM_ID + "))");
 
@@ -85,6 +86,10 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                     + " ADD COLUMN " + COL_ROOM_AVAILABLE
                     + " INTEGER NOT NULL DEFAULT 1 CHECK ("
                     + COL_ROOM_AVAILABLE + " IN (0,1))");
+        }
+        if (oldVersion < 4) {
+            db.execSQL("ALTER TABLE " + BOOKINGS_TABLE
+                    + " ADD COLUMN " + COL_BOOKING_CANCEL_REASON + " TEXT");
         }
     }
 
@@ -174,8 +179,7 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                 + " WHERE " + COL_BOOKING_DATE + " = ?"
                 + " AND " + COL_BOOKING_START + " < ?"
                 + " AND " + COL_BOOKING_END + " > ?"
-                + " AND " + COL_BOOKING_STATUS
-                + " IN ('PENDING','APPROVED'))"
+                + " AND " + COL_BOOKING_STATUS + " IN ('PENDING','APPROVED','CANCEL_REQUESTED'))"
                 + " ORDER BY " + COL_ROOM_NAME;
 
         Cursor c = getReadableDatabase().rawQuery(
@@ -288,8 +292,8 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                         + " AND " + COL_BOOKING_DATE + " = ?"
                         + " AND " + COL_BOOKING_START + " < ?"
                         + " AND " + COL_BOOKING_END + " > ?"
-                        + " AND " + COL_BOOKING_STATUS
-                        + " IN ('PENDING','APPROVED')",
+                        + " AND " + COL_BOOKING_STATUS + " IN ('PENDING','APPROVED','CANCEL_REQUESTED')",
+
                 new String[]{
                         String.valueOf(roomId),
                         date,
@@ -361,6 +365,144 @@ public class DataBaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(bookingId)}
         );
 
+        return rows > 0;
+    }
+
+    // ---------- MANAGER DECISIONS ----------//
+    // ---------- MANAGER DECISIONS ----------//
+    // ---------- MANAGER DECISIONS ----------//
+
+    // Return codes from approveBooking()
+    public static final int DECIDE_OK = 1;
+    public static final int DECIDE_CLASH = 2;      // an approved booking already covers this time
+    public static final int DECIDE_NOT_FOUND = 3;  // booking missing, or no longer waiting for approval
+
+    // READ the bookings that need a manager's decision: new requests and cancellation requests.
+    public List<BookingModel> getBookingsNeedingDecision() {
+        List<BookingModel> bookings = new ArrayList<>();
+        String sql = "SELECT b." + COL_BOOKING_ID + ", b." + COL_BOOKING_ROOM_ID
+                + ", r." + COL_ROOM_NAME + ", b." + COL_BOOKING_USERNAME
+                + ", b." + COL_BOOKING_DATE + ", b." + COL_BOOKING_START
+                + ", b." + COL_BOOKING_END + ", b." + COL_BOOKING_STATUS
+                + " FROM " + BOOKINGS_TABLE + " b"
+                + " JOIN " + ROOMS_TABLE + " r ON r." + COL_ROOM_ID + " = b." + COL_BOOKING_ROOM_ID
+                + " WHERE b." + COL_BOOKING_STATUS + " IN ('PENDING','CANCEL_REQUESTED')"
+                + " ORDER BY b." + COL_BOOKING_DATE + ", b." + COL_BOOKING_START;
+
+        Cursor c = getReadableDatabase().rawQuery(sql, null);
+        try {
+            while (c.moveToNext()) {
+                bookings.add(new BookingModel(
+                        c.getInt(0), c.getInt(1), c.getString(2), c.getString(3),
+                        c.getString(4), c.getString(5), c.getString(6), c.getString(7)));
+            }
+        } finally {
+            c.close();
+        }
+        return bookings;
+    }
+
+    // Approves a PENDING request, but only if no APPROVED booking now overlaps it.
+// The room may have been booked since the request was made, so the check runs again here.
+    public int approveBooking(int bookingId) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            BookingModel booking = findBooking(db, bookingId);
+            if (booking == null || !booking.getStatus().equals("PENDING")) {
+                return DECIDE_NOT_FOUND;
+            }
+            if (overlapsApproved(db, booking)) {
+                return DECIDE_CLASH;
+            }
+            setStatus(db, bookingId, "APPROVED");
+            db.setTransactionSuccessful();
+            return DECIDE_OK;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    // PENDING -> REJECTED
+    public boolean rejectBooking(int bookingId) {
+        return changeStatus(bookingId, "PENDING", "REJECTED");
+    }
+
+    // CANCEL_REQUESTED -> CANCELLED. This frees the room.
+    public boolean approveCancellation(int bookingId) {
+        return changeStatus(bookingId, "CANCEL_REQUESTED", "CANCELLED");
+    }
+
+    // CANCEL_REQUESTED -> APPROVED. The booking stays active and the room stays blocked.
+    public boolean rejectCancellation(int bookingId) {
+        return changeStatus(bookingId, "CANCEL_REQUESTED", "APPROVED");
+    }
+
+    // Changes the status only if the booking is still in the expected state.
+// A stale screen can't overwrite a decision that was already made.
+    private boolean changeStatus(int bookingId, String fromStatus, String toStatus) {
+        ContentValues cv = new ContentValues();
+        cv.put(COL_BOOKING_STATUS, toStatus);
+        int rows = getWritableDatabase().update(BOOKINGS_TABLE, cv,
+                COL_BOOKING_ID + " = ? AND " + COL_BOOKING_STATUS + " = ?",
+                new String[]{String.valueOf(bookingId), fromStatus});
+        return rows > 0;
+    }
+
+    private void setStatus(SQLiteDatabase db, int bookingId, String status) {
+        ContentValues cv = new ContentValues();
+        cv.put(COL_BOOKING_STATUS, status);
+        db.update(BOOKINGS_TABLE, cv, COL_BOOKING_ID + " = ?",
+                new String[]{String.valueOf(bookingId)});
+    }
+
+    private BookingModel findBooking(SQLiteDatabase db, int bookingId) {
+        Cursor c = db.rawQuery(
+                "SELECT " + COL_BOOKING_ID + ", " + COL_BOOKING_ROOM_ID + ", "
+                        + COL_BOOKING_USERNAME + ", " + COL_BOOKING_DATE + ", "
+                        + COL_BOOKING_START + ", " + COL_BOOKING_END + ", " + COL_BOOKING_STATUS
+                        + " FROM " + BOOKINGS_TABLE + " WHERE " + COL_BOOKING_ID + " = ?",
+                new String[]{String.valueOf(bookingId)});
+        try {
+            if (!c.moveToFirst()) return null;
+            return new BookingModel(c.getInt(0), c.getInt(1), "",
+                    c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6));
+        } finally {
+            c.close();
+        }
+    }
+
+    // True if an APPROVED booking for the same room and date overlaps this one.
+    private boolean overlapsApproved(SQLiteDatabase db, BookingModel booking) {
+        Cursor c = db.rawQuery(
+                "SELECT COUNT(*) FROM " + BOOKINGS_TABLE
+                        + " WHERE " + COL_BOOKING_ROOM_ID + " = ?"
+                        + " AND " + COL_BOOKING_DATE + " = ?"
+                        + " AND " + COL_BOOKING_START + " < ?"
+                        + " AND " + COL_BOOKING_END + " > ?"
+                        + " AND " + COL_BOOKING_STATUS + " = 'APPROVED'"
+                        + " AND " + COL_BOOKING_ID + " != ?",
+                new String[]{String.valueOf(booking.getRoomId()), booking.getDate(),
+                        booking.getEndTime(), booking.getStartTime(),
+                        String.valueOf(booking.getId())});
+        try {
+            c.moveToFirst();
+            return c.getInt(0) > 0;
+        } finally {
+            c.close();
+        }
+    }
+    // Asks for an active booking to be cancelled. It only changes a booking that belongs to
+    // this user and is still PENDING or APPROVED. The room stays blocked until a manager decides.
+    public boolean requestCancellation(int bookingId, String username, String reason) {
+        ContentValues cv = new ContentValues();
+        cv.put(COL_BOOKING_STATUS, "CANCEL_REQUESTED");
+        cv.put(COL_BOOKING_CANCEL_REASON, reason);
+
+        int rows = getWritableDatabase().update(BOOKINGS_TABLE, cv,
+                COL_BOOKING_ID + " = ? AND " + COL_BOOKING_USERNAME + " = ? AND "
+                        + COL_BOOKING_STATUS + " IN ('PENDING','APPROVED')",
+                new String[]{String.valueOf(bookingId), username});
         return rows > 0;
     }
 }

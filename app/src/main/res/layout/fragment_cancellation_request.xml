@@ -51,41 +51,46 @@
                 android:textColor="#173650"
                 android:textSize="24sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Review before sending the request"
                 android:textColor="#657789"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvRoomName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Meeting Room 2"
                 android:textColor="#173650"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
             <TextView
+                android:id="@+id/tvSlot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#F1F4F7"
-                android:text="12 Nov • 09:00–10:00"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#DDF2E2"
-                android:text="Current status: APPROVED"
                 android:textColor="#263746"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvReasonLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -93,7 +98,9 @@
                 android:textColor="#173650"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
             <EditText
+                android:id="@+id/etReason"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
@@ -102,6 +109,7 @@
                 android:padding="10dp"
                 android:backgroundTint="#7890A5"
                 android:textSize="14sp" />
+
             <Button
                 android:id="@+id/btnSubmitCancel"
                 android:layout_width="match_parent"
@@ -111,15 +119,18 @@
                 android:text="SUBMIT CANCELLATION REQUEST"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp" />
+
             <TextView
+                android:id="@+id/tvPendingNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#FFF0CE"
-                android:text="CANCELLATION PENDING"
                 android:textColor="#263746"
-                android:textSize="13sp" />
+                android:textSize="13sp"
+                android:visibility="gone" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +142,5 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

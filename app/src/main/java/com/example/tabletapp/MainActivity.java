@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
+
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.inflateMenu(R.menu.menu_bar);
 
@@ -67,6 +68,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             return false;
+
         });
 
         session = new SessionManager(this);
@@ -80,6 +82,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
     }
+
 
     // Puts a fragment into the container.
     // Pass true to let the Back button return to the previous screen.
