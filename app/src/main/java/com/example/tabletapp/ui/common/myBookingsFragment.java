@@ -1,8 +1,9 @@
-package com.example.tabletapp.ui.employee;
+package com.example.tabletapp.ui.common;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,6 +21,7 @@ import com.example.tabletapp.concurrency.AppExecutors;
 import com.example.tabletapp.database.BookingModel;
 import com.example.tabletapp.database.DataBaseHelper;
 import com.example.tabletapp.session.SessionManager;
+import com.example.tabletapp.ui.employee.cancellationFragment;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -69,8 +71,13 @@ public class myBookingsFragment extends Fragment {
     }
 
     // Reads the signed-in user's bookings on a worker thread, then shows them on the UI thread.
+    // Reads the bookings on a worker thread, then shows them on the UI thread.
+// Managers see everyone's bookings. Employees see only their own.
     private void loadBookings() {
-        String username = new SessionManager(requireContext()).getUsername();
+        SessionManager session = new SessionManager(requireContext());
+        String username = session.getUsername();
+        manager = session.isManager();
+
         if (username == null) {
             showMessage("Sign in again to see your bookings.");
             return;
@@ -81,13 +88,13 @@ public class myBookingsFragment extends Fragment {
         Context appContext = requireContext().getApplicationContext();
 
         AppExecutors.getInstance().runOnWorker(() -> {
-            List<BookingModel> all = readBookings(appContext, username);
+            List<BookingModel> all = readBookings(appContext, username, manager);
 
             AppExecutors.getInstance().runOnMain(() -> {
                 if (!isAdded()) return;
 
                 if (all == null) {
-                    showMessage("Could not load your bookings. Try again.");
+                    showMessage("Could not load bookings. Try again.");
                     return;
                 }
 
@@ -98,10 +105,12 @@ public class myBookingsFragment extends Fragment {
     }
 
     // Runs on a worker thread. Returns null if the database fails.
-    private List<BookingModel> readBookings(Context appContext, String username) {
+    private List<BookingModel> readBookings(Context appContext, String username, boolean isManager) {
         try {
-            return new DataBaseHelper(appContext).getBookingsForUser(username);
+            DataBaseHelper db = new DataBaseHelper(appContext);
+            return isManager ? db.getAllBookings() : db.getBookingsForUser(username);
         } catch (Exception e) {
+            Log.e("MyBookings", "Loading bookings failed", e);
             return null;
         }
     }
@@ -163,8 +172,9 @@ public class myBookingsFragment extends Fragment {
         tvEmpty.setVisibility(View.VISIBLE);
     }
 
-    // Builds one card with the room, the slot and the status.
-    // The request-cancellation button appears only for active bookings on the UPCOMING tab.
+
+// Builds one card with the room, the slot and the status.
+// Managers see who made the booking, and employees get the cancel button on active bookings.
     private View buildBookingCard(BookingModel booking) {
         LinearLayout card = new LinearLayout(requireContext());
         card.setOrientation(LinearLayout.VERTICAL);
@@ -177,11 +187,17 @@ public class myBookingsFragment extends Fragment {
         card.setLayoutParams(cardParams);
 
         card.addView(makeText(booking.getRoomName()));
+
+        if (manager) {
+            card.addView(makeText("Employee: " + booking.getUsername()));
+        }
+
         card.addView(makeText(booking.getDate() + "  •  "
                 + booking.getStartTime() + " – " + booking.getEndTime()));
         card.addView(makeText(statusLabel(booking.getStatus())));
 
-        boolean canRequestCancellation = !showingPast && isActive(booking.getStatus());
+        // Managers decide cancellations on the Requests screen, so they get no button here.
+        boolean canRequestCancellation = !manager && !showingPast && isActive(booking.getStatus());
 
         if (canRequestCancellation) {
             Button action = new Button(requireContext());
@@ -254,4 +270,7 @@ public class myBookingsFragment extends Fragment {
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
+
+    // True when the signed-in user is a manager. Managers see every booking, with no cancel button.
+    private boolean manager = false;
 }

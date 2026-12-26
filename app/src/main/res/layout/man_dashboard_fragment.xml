@@ -6,7 +6,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="#FFFFFF"
+    tools:ignore="HardcodedText">
 
     <TextView
         android:id="@+id/pageHeader"
@@ -14,15 +15,14 @@
         android:layout_height="48dp"
         android:layout_margin="16dp"
         android:background="#173650"
-        android:gravity="fill_vertical"
-        android:text="Manager Dashboard"
+        android:gravity="center"
+        android:text="SHARED SPACE"
         android:textColor="#FFFFFF"
-        android:textSize="24sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
 
     <ScrollView
         android:id="@+id/pageScroll"
@@ -41,42 +41,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="40dp">
+            android:padding="4dp">
 
             <TextView
-                android:id="@+id/introText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Manager dashboard"
+                android:textColor="#173650"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:gravity="fill_vertical"
                 android:text="Overview of the shared spaces"
-                android:textSize="13sp"
-                android:textStyle="normal" />
+                android:textColor="#657789"
+                android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/tvSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#DDF2E2"
-                android:text="7 spaces | 3 vacant | 4 booked"
                 android:textColor="#263746"
                 android:textSize="13sp" />
 
-
-            <TextView
+            <Button
+                android:id="@+id/btnRooms"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:gravity="center"
-                android:background="#4D8CCB"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#4D8CCB"
                 android:text="ROOMS"
                 android:textColor="#173650"
                 android:textSize="13sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
             <Button
+                android:id="@+id/btnCreateBooking"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
@@ -84,67 +90,57 @@
                 android:text="CREATE A BOOKING"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp" />
-            <TextView
+
+            <Button
+                android:id="@+id/btnAllBookings"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:gravity="center"
-                android:background="#4D8CCB"
-                android:text="MY / ALL BOOKING"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#4D8CCB"
+                android:text="MY / ALL BOOKINGS"
                 android:textColor="#173650"
                 android:textSize="13sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="REQUESTS"
-                android:textSize="18sp"
-                android:textColor="#173650"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Requests"
+                android:textColor="#173650"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBookingRequests"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#FFF0CE"
-                android:text="BOOKING REQUESTS: 3 pending"
                 android:textColor="#263746"
                 android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/tvCancelRequests"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:padding="12dp"
                 android:background="#FFF0CE"
-                android:text="CANCELLATION REQUESTS: 1 pending"
                 android:textColor="#263746"
                 android:textSize="13sp" />
-            <TextView
+
+            <Button
+                android:id="@+id/btnReviewRequests"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Status Overview "
-                android:textSize="18sp"
-                android:textColor="#173650"
-                android:textStyle="bold" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:padding="12dp"
-                android:background="#F1F4F7"
-                android:text="Meeting 1 vacant | Meeting 2 Booked "
-                android:textColor="#263746"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#173650"
+                android:text="REVIEW REQUESTS"
+                android:textColor="#FFFFFF"
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -60,7 +60,7 @@ public class SignInFragment extends Fragment {
             if (username.isEmpty() || password.isEmpty()) {
                 Toast.makeText(requireContext(),
                         "Enter your username and password", Toast.LENGTH_SHORT).show();
-                return;
+
             }
 
             // Disable the button so a double tap can't send two requests.
@@ -83,7 +83,6 @@ public class SignInFragment extends Fragment {
                             ApiClient.get("/read_user/" + ApiClient.STUDENT_ID + "/" + encoded);
 
                     if (response.code == 200) {
-                        // The reply has the form {"user": {...}}. Pull out the inner object.
                         JSONObject user = new JSONObject(response.body).getJSONObject("user");
                         String storedPassword = user.getString("password");
                         usertype = user.getString("usertype");
@@ -92,9 +91,8 @@ public class SignInFragment extends Fragment {
                             // Same message for a wrong password and an unknown user, so
                             // the screen doesn't reveal which usernames exist.
                             message = "Username or password incorrect";
-                        } else if (!"employee".equalsIgnoreCase(usertype)) {
-                            // Only employees may use this app. Manager screens come later.
-                            message = "This account cannot sign in to the employee app";
+                        } else if (!"employee".equalsIgnoreCase(usertype) && !"manager".equalsIgnoreCase(usertype)) {
+                            message = "This account cannot sign in to this app";
                         } else {
                             allowed = true;
                             message = "Signed in";
@@ -128,8 +126,11 @@ public class SignInFragment extends Fragment {
                     if (finalAllowed) {
                         // Save the username and role. The password is never saved.
                         new SessionManager(requireContext()).saveUser(username, finalUsertype);
-                        // Move to the home screen and show the bottom bar.
-                        activity.showEmployeeHome();
+                        if (finalUsertype.equalsIgnoreCase("manager")) {
+                            activity.showManagerHome();
+                        } else {
+                            activity.showEmployeeHome();
+                        }
                     }
                 });
             });

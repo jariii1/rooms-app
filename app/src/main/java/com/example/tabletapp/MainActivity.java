@@ -8,14 +8,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.auth.SignInFragment;
+import com.example.tabletapp.ui.common.myBookingsFragment;
 import com.example.tabletapp.ui.employee.employeeHomeFragment;
 import com.example.tabletapp.ui.employee.findAvailabilityFragment;
-import com.example.tabletapp.ui.employee.myBookingsFragment;
+import com.example.tabletapp.ui.manager.ManRequestInboxFragment;
+import com.example.tabletapp.ui.manager.managerDashboardFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -23,7 +25,8 @@ public class MainActivity extends AppCompatActivity {
     private SessionManager session;
     private BottomNavigationView bottomNav;
 
-    // True while the code is changing the highlighted tab itself, so the listener doesn't open the screen a second time.
+    // True while the code is changing the highlighted tab itself,
+    // so the listener doesn't open the screen a second time.
     private boolean suppressTabListener = false;
 
     @Override
@@ -37,9 +40,7 @@ public class MainActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
-
         bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.inflateMenu(R.menu.menu_bar);
 
         bottomNav.setOnItemSelectedListener(item -> {
             // A button already opened this screen, so only the highlight is changing.
@@ -57,6 +58,16 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
 
+            if (id == R.id.nav_dashboard) {
+                openScreen(new managerDashboardFragment(), false);
+                return true;
+            }
+
+            if (id == R.id.nav_requests) {
+                openScreen(new ManRequestInboxFragment(), false);
+                return true;
+            }
+
             if (id == R.id.nav_bookings) {
                 openScreen(new myBookingsFragment(), false);
                 return true;
@@ -68,27 +79,27 @@ public class MainActivity extends AppCompatActivity {
             }
 
             return false;
-
         });
 
         session = new SessionManager(this);
 
-        // First time the app opens, show sign-in
+        // Send the user to the home screen for their role, or to sign-in.
         if (savedInstanceState == null) {
             if (session.isLoggedIn()) {
-                showEmployeeHome();
+                if (session.isManager()) {
+                    showManagerHome();
+                } else {
+                    showEmployeeHome();
+                }
             } else {
                 showSignIn();
             }
         }
     }
 
-
     // Puts a fragment into the container.
     // Pass true to let the Back button return to the previous screen.
     public void openScreen(Fragment fragment, boolean addToBackStack) {
-
-
         FragmentTransaction transaction = getSupportFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
@@ -100,7 +111,8 @@ public class MainActivity extends AppCompatActivity {
 
         transaction.commit();
     }
-    // Removes every screen from the back stack, so Back can't return to the request form.
+
+    // Removes every screen from the back stack, so Back can't return to an earlier form.
     public void clearBackStack() {
         getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
@@ -111,9 +123,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void showEmployeeHome() {
+        loadMenu(R.menu.menu_bar);
         bottomNav.setVisibility(View.VISIBLE);
         highlightTab(R.id.nav_home);
         openScreen(new employeeHomeFragment(), false);
+    }
+
+    public void showManagerHome() {
+        loadMenu(R.menu.menu_manager);
+        bottomNav.setVisibility(View.VISIBLE);
+        highlightTab(R.id.nav_dashboard);
+        openScreen(new managerDashboardFragment(), false);
+    }
+
+    // Replaces the bottom bar's items with the ones for this role.
+    private void loadMenu(int menuResId) {
+        bottomNav.getMenu().clear();
+        bottomNav.inflateMenu(menuResId);
     }
 
     // Opens a screen reached from a button and highlights the matching tab.

@@ -352,6 +352,30 @@ public class DataBaseHelper extends SQLiteOpenHelper {
         return bookings;
     }
 
+    // READ every booking, for the manager. Joins the room name for display.
+    public List<BookingModel> getAllBookings() {
+        List<BookingModel> bookings = new ArrayList<>();
+        String sql = "SELECT b." + COL_BOOKING_ID + ", b." + COL_BOOKING_ROOM_ID
+                + ", r." + COL_ROOM_NAME + ", b." + COL_BOOKING_USERNAME
+                + ", b." + COL_BOOKING_DATE + ", b." + COL_BOOKING_START
+                + ", b." + COL_BOOKING_END + ", b." + COL_BOOKING_STATUS
+                + " FROM " + BOOKINGS_TABLE + " b"
+                + " JOIN " + ROOMS_TABLE + " r ON r." + COL_ROOM_ID + " = b." + COL_BOOKING_ROOM_ID
+                + " ORDER BY b." + COL_BOOKING_DATE + ", b." + COL_BOOKING_START;
+
+        Cursor c = getReadableDatabase().rawQuery(sql, null);
+        try {
+            while (c.moveToNext()) {
+                bookings.add(new BookingModel(
+                        c.getInt(0), c.getInt(1), c.getString(2), c.getString(3),
+                        c.getString(4), c.getString(5), c.getString(6), c.getString(7)));
+            }
+        } finally {
+            c.close();
+        }
+        return bookings;
+    }
+
     // Updates the status of a booking.
     public boolean updateBookingStatus(int bookingId, String status) {
 
