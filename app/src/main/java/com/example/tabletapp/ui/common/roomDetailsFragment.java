@@ -1,4 +1,4 @@
-package com.example.tabletapp.ui.employee;
+package com.example.tabletapp.ui.common;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -31,7 +31,11 @@ public class roomDetailsFragment extends Fragment {
     private String startTime = "";
     private String endTime = "";
 
+    // Managers book straight away. Employees send a request for approval.
+    private boolean manager;
+
     private Button btnRequestRoom;
+    private TextView tvNote;
 
     @Nullable
     @Override
@@ -50,6 +54,7 @@ public class roomDetailsFragment extends Fragment {
         TextView tvTime = view.findViewById(R.id.tvTime);
         TextView tvCapacity = view.findViewById(R.id.tvCapacity);
         btnRequestRoom = view.findViewById(R.id.btnRequestRoom);
+        tvNote = view.findViewById(R.id.tvNote);
 
         Bundle args = getArguments();
         if (args != null) {
@@ -62,6 +67,8 @@ public class roomDetailsFragment extends Fragment {
             endTime = args.getString("endTime", "");
         }
 
+        manager = new SessionManager(requireContext()).isManager();
+
         String typeLabel = roomType.equals("MEETING") ? "Meeting room" : "Seminar room";
 
         tvRoomName.setText(roomName + " (" + typeLabel + ")");
@@ -69,11 +76,19 @@ public class roomDetailsFragment extends Fragment {
         tvTime.setText("Time: " + startTime + " – " + endTime);
         tvCapacity.setText("Capacity: " + capacity + " people");
 
-        btnRequestRoom.setOnClickListener(v -> requestRoom());
+        if (manager) {
+            btnRequestRoom.setText("BOOK THIS ROOM");
+            tvNote.setText("Your booking is confirmed straight away. Managers don't need approval.");
+        } else {
+            btnRequestRoom.setText("REQUEST THIS ROOM");
+            tvNote.setText("Your request will be sent to a manager for approval.");
+        }
+
+        btnRequestRoom.setOnClickListener(v -> saveBooking());
     }
 
-    // Saves the booking request on a worker thread, then reports the result on the UI thread.
-    private void requestRoom() {
+    // Saves the booking on a worker thread. Managers get APPROVED, employees get PENDING.
+    private void saveBooking() {
         if (roomId <= 0 || date.isEmpty()) {
             showToast("No room selected. Search again.");
             return;
@@ -81,21 +96,23 @@ public class roomDetailsFragment extends Fragment {
 
         String username = new SessionManager(requireContext()).getUsername();
         if (username == null) {
-            showToast("Sign in again to request a room.");
+            showToast("Sign in again to book a room.");
             return;
         }
 
-        // Stop a double tap sending two requests.
+        String status = manager ? "APPROVED" : "PENDING";
+
+        // Stop a double tap saving two bookings.
         btnRequestRoom.setEnabled(false);
 
         Context appContext = requireContext().getApplicationContext();
 
         AppExecutors.getInstance().runOnWorker(() -> {
-            BookingModel request = new BookingModel(
-                    -1, roomId, "", username, date, startTime, endTime, "PENDING");
+            BookingModel booking = new BookingModel(
+                    -1, roomId, "", username, date, startTime, endTime, status);
 
             // The overlap check and the insert happen together inside createBooking().
-            long result = new DataBaseHelper(appContext).createBooking(request);
+            long result = new DataBaseHelper(appContext).createBooking(booking);
 
             AppExecutors.getInstance().runOnMain(() -> {
                 if (!isAdded()) return;
@@ -103,26 +120,26 @@ public class roomDetailsFragment extends Fragment {
                 btnRequestRoom.setEnabled(true);
 
                 if (result > 0) {
-                    openRequestSubmitted();
+                    openConfirmation(status);
                 } else if (result == DataBaseHelper.BOOKING_CLASH) {
                     showToast("This room was just booked for that time. Choose another room.");
                 } else if (result == DataBaseHelper.BOOKING_INVALID) {
                     showToast("End time must be after start time.");
                 } else {
-                    showToast("Could not save your request. Try again.");
+                    showToast("Could not save your booking. Try again.");
                 }
             });
         });
     }
 
-    // Opens the confirmation screen and highlights the Bookings tab.
-    // It uses openScreen without the back stack, so Back can't return to this form.
-    private void openRequestSubmitted() {
+    // Opens the confirmation screen with an empty back stack, so Back can't return to this form.
+    private void openConfirmation(String status) {
         Bundle args = new Bundle();
         args.putString("roomName", roomName);
         args.putString("date", date);
         args.putString("startTime", startTime);
         args.putString("endTime", endTime);
+        args.putString("status", status);
 
         requestSubmittedFragment fragment = new requestSubmittedFragment();
         fragment.setArguments(args);

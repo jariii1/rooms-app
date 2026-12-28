@@ -241,8 +241,18 @@ public class DataBaseHelper extends SQLiteOpenHelper {
     }
 
 
-    // Creates a booking request with PENDING status.
+
+    // CREATE a booking. Employees save PENDING requests. Managers save APPROVED bookings.
+    // The overlap check and the insert happen in one transaction, so two bookings
+    // cannot both pass the check.
+    // Returns the new booking id, or BOOKING_CLASH, BOOKING_FAILED or BOOKING_INVALID.
     public long createBooking(BookingModel booking) {
+        String status = booking.getStatus();
+
+        // Only the two statuses a new booking can start with are allowed.
+        if (!status.equals("PENDING") && !status.equals("APPROVED")) {
+            return BOOKING_INVALID;
+        }
 
         if (booking.getEndTime().compareTo(booking.getStartTime()) <= 0) {
             return BOOKING_INVALID;
@@ -250,37 +260,30 @@ public class DataBaseHelper extends SQLiteOpenHelper {
 
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
-
         try {
-
             if (isRoomBooked(db, booking.getRoomId(), booking.getDate(),
                     booking.getStartTime(), booking.getEndTime())) {
                 return BOOKING_CLASH;
             }
 
             ContentValues cv = new ContentValues();
-
             cv.put(COL_BOOKING_ROOM_ID, booking.getRoomId());
             cv.put(COL_BOOKING_USERNAME, booking.getUsername());
             cv.put(COL_BOOKING_DATE, booking.getDate());
             cv.put(COL_BOOKING_START, booking.getStartTime());
             cv.put(COL_BOOKING_END, booking.getEndTime());
-            cv.put(COL_BOOKING_STATUS, "PENDING");
+            cv.put(COL_BOOKING_STATUS, status);
 
             long id = db.insert(BOOKINGS_TABLE, null, cv);
-
             if (id == -1) {
                 return BOOKING_FAILED;
             }
-
             db.setTransactionSuccessful();
             return id;
-
         } finally {
             db.endTransaction();
         }
     }
-
     // Checks whether an active booking overlaps the requested time.
     private boolean isRoomBooked(SQLiteDatabase db, int roomId,
                                  String date, String startTime,

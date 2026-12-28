@@ -15,7 +15,7 @@ import com.example.tabletapp.session.SessionManager;
 import com.example.tabletapp.ui.auth.SignInFragment;
 import com.example.tabletapp.ui.common.myBookingsFragment;
 import com.example.tabletapp.ui.employee.employeeHomeFragment;
-import com.example.tabletapp.ui.employee.findAvailabilityFragment;
+import com.example.tabletapp.ui.common.findAvailabilityFragment;
 import com.example.tabletapp.ui.manager.ManRequestInboxFragment;
 import com.example.tabletapp.ui.manager.managerDashboardFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;

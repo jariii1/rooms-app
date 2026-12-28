@@ -1,4 +1,4 @@
-package com.example.tabletapp.ui.employee;
+package com.example.tabletapp.ui.common;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;

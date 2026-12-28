@@ -20,6 +20,7 @@ import com.example.tabletapp.concurrency.AppExecutors;
 import com.example.tabletapp.database.BookingModel;
 import com.example.tabletapp.database.DataBaseHelper;
 import com.example.tabletapp.ui.common.myBookingsFragment;
+import com.example.tabletapp.ui.common.findAvailabilityFragment;
 
 public class managerDashboardFragment extends Fragment {
 
@@ -57,8 +58,11 @@ public class managerDashboardFragment extends Fragment {
         btnAllBookings.setOnClickListener(v ->
                 activity.openDetail(new myBookingsFragment(), R.id.nav_bookings));
 
-        btnRooms.setOnClickListener(v -> showComingSoon());
-        btnCreateBooking.setOnClickListener(v -> showComingSoon());
+        btnRooms.setOnClickListener(v ->
+                activity.openDetail(new findAvailabilityFragment(), R.id.nav_rooms));
+
+        btnCreateBooking.setOnClickListener(v ->
+                activity.openDetail(new findAvailabilityFragment(), R.id.nav_rooms));
     }
 
     // Reloads the counts every time the screen appears.
@@ -111,8 +115,4 @@ public class managerDashboardFragment extends Fragment {
         }
     }
 
-    private void showComingSoon() {
-        Toast.makeText(requireContext(),
-                "Room management is the next stage.", Toast.LENGTH_SHORT).show();
-    }
 }

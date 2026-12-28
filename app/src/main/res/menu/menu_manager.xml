@@ -7,6 +7,11 @@
         android:title="Dashboard" />
 
     <item
+        android:id="@+id/nav_rooms"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Rooms" />
+
+    <item
         android:id="@+id/nav_requests"
         android:icon="@android:drawable/ic_menu_edit"
         android:title="Requests" />
